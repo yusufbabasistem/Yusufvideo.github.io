@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neon Video Portalı</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;600&display=swap">
+<style>
+:root{--bg:#07040f;--panel:#110a22;--ink:#f4eeff;--mute:#9a8fb8;--pink:#ff2bd6;--cyan:#22e6ff;--gold:#e8c26a;--line:#2b1d4a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 15% -10%,#3a0f55 0,transparent 60%),radial-gradient(800px 500px at 100% 110%,#052f4a 0,transparent 60%),var(--bg);color:var(--ink);font-family:'Outfit',system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:'Marcellus',Georgia,serif;font-weight:400;margin:0}
+/* Karşılama */
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);text-align:center;padding:24px;transition:opacity .9s ease,visibility .9s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro h1{font-size:clamp(34px,9vw,84px);letter-spacing:.04em;color:#fff;
+text-shadow:0 0 6px #fff,0 0 18px var(--pink),0 0 42px var(--pink),0 0 90px var(--pink);animation:flick 2.4s ease-out both}
+#intro p{color:var(--cyan);margin-top:18px;letter-spacing:.3em;font-size:13px;text-shadow:0 0 12px var(--cyan);opacity:0;animation:fade 1s 1.6s forwards}
+@keyframes flick{0%{opacity:0}8%{opacity:.9}12%{opacity:.1}18%{opacity:1}24%{opacity:.3}30%,100%{opacity:1}}
+@keyframes fade{to{opacity:1}}
+/* Ana panel */
+main{max-width:720px;margin:0 auto;padding:48px 20px 64px}
+header{text-align:center;margin-bottom:32px}
+header h2{font-size:clamp(28px,6vw,44px);color:var(--gold);text-shadow:0 0 22px rgba(232,194,106,.35)}
+header p{color:var(--mute);margin:10px 0 0;font-weight:300}
+.card{position:relative;background:linear-gradient(180deg,var(--panel),#0b0618);border-radius:22px;padding:26px;border:1px solid var(--line);
+box-shadow:0 0 0 1px rgba(255,43,214,.25),0 0 38px rgba(255,43,214,.18),0 0 70px rgba(34,230,255,.10),inset 0 1px 0 rgba(255,255,255,.05)}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 240px;min-width:0;background:#07030f;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;font:inherit;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus-visible{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,230,255,.25),0 0 22px rgba(34,230,255,.3)}
+button{flex:0 0 auto;border:0;border-radius:14px;padding:16px 26px;font:600 16px 'Outfit',sans-serif;color:#fff;cursor:pointer;
+background:linear-gradient(95deg,var(--pink),#7a3cff 55%,var(--cyan));box-shadow:0 0 24px rgba(255,43,214,.45);transition:transform .15s,box-shadow .2s}
+button:hover{box-shadow:0 0 38px rgba(255,43,214,.7)}button:active{transform:scale(.97)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{padding:8px 14px;border-radius:99px;border:1px solid var(--line);color:var(--mute);font-size:14px;transition:.25s}
+.chip.on{color:#fff;border-color:var(--cyan);box-shadow:0 0 16px rgba(34,230,255,.55),inset 0 0 10px rgba(34,230,255,.2);text-shadow:0 0 8px var(--cyan)}
+#msg{margin-top:20px;padding:14px 16px;border-radius:14px;font-size:15px;line-height:1.5;display:none;border:1px solid var(--line);background:#0a0517}
+#msg.show{display:block}#msg.err{border-color:rgba(255,43,214,.6);color:#ffc2f2}#msg.ok{border-color:rgba(34,230,255,.6);color:#c5f7ff}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:26px;font-weight:300}
+@media (prefers-reduced-motion:reduce){#intro h1{animation:none}#intro p{animation:none;opacity:1}#intro{transition:none}}
+</style>
+</head>
+<body>
+<section id="intro" aria-live="polite">
+  <div><h1>Sisteme hoş geldiniz</h1><p>Hazırlanıyor</p></div>
+</section>
+
+<main>
+  <header>
+    <h2>Video Portalı</h2>
+    <p>Bağlantıyı yapıştırın, videonuz filigransız hazır olsun.</p>
+  </header>
+  <div class="card">
+    <label for="url">Video bağlantısı</label>
+    <div class="row">
+      <input id="url" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
+      <button id="go" type="button">Videoyu al</button>
+    </div>
+    <div class="chips" id="chips">
+      <span class="chip" data-p="tiktok">TikTok</span>
+      <span class="chip" data-p="instagram">Instagram</span>
+      <span class="chip" data-p="pinterest">Pinterest</span>
+      <span class="chip" data-p="x">X</span>
+    </div>
+    <div id="msg" role="status"></div>
+  </div>
+  <footer>Yalnızca kendi içeriğiniz veya izin verilen videolar için kullanın.</footer>
+</main>
+
+<script>
+setTimeout(function(){document.getElementById('intro').classList.add('gone')},3400);
+document.getElementById('intro').addEventListener('click',function(){this.classList.add('gone')});
+
+var urlEl=document.getElementById('url'),msg=document.getElementById('msg'),chips=document.querySelectorAll('.chip');
+function detect(v){
+  v=v.toLowerCase();
+  if(/tiktok\.com/.test(v))return 'tiktok';
+  if(/instagram\.com|instagr\.am/.test(v))return 'instagram';
+  if(/pinterest\.|pin\.it/.test(v))return 'pinterest';
+  if(/(^|\/\/|\.)(x|twitter)\.com|t\.co\//.test(v))return 'x';
+  return '';
+}
+urlEl.addEventListener('input',function(){
+  var p=detect(urlEl.value);
+  chips.forEach(function(c){c.classList.toggle('on',c.dataset.p===p)});
+});
+function show(t,c){msg.textContent=t;msg.className='show '+c}
+
+/* Gerçek indirme için bir sunucu adresi gerekir. Buraya kendi sunucunuzun adresini yazın. */
+var API_URL='';
+
+document.getElementById('go').addEventListener('click',async function(){
+  var v=urlEl.value.trim(),p=detect(v);
+  if(!v){show('Önce bir video bağlantısı yapıştırın.','err');return}
+  if(!p){show('Bu bağlantı tanınmadı. TikTok, Instagram, Pinterest veya X bağlantısı girin.','err');return}
+  if(!API_URL){show('Bağlantı tanındı, ancak indirme sunucusu henüz bağlı değil. Sunucu adresi eklendiğinde video burada görünecek.','err');return}
+  show('Video hazırlanıyor…','ok');
+  try{
+    var r=await fetch(API_URL+'?url='+encodeURIComponent(v));
+    var d=await r.json();
+    if(!d.download)throw new Error();
+    msg.innerHTML='';var a=document.createElement('a');a.href=d.download;a.textContent='Videoyu indir';a.style.color='#22e6ff';a.download='';msg.appendChild(a);msg.className='show ok';
+  }catch(e){show('Video alınamadı. Bağlantıyı kontrol edip tekrar deneyin.','err')}
+});
+</script>
+</body>
+</html>
